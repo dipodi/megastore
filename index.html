@@ -1,0 +1,1635 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MEGA STORE 2025 - Sistema Completo com IA</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap');
+    
+    :root {
+      --primary: #8b5cf6;
+      --secondary: #ec4899;
+      --success: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --dark: #0a0014;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #0a0014 0%, #1a0033 50%, #000 100%);
+      color: white;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* EFEITOS DE FUNDO CÓSMICO */
+    .cosmic-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .cosmic-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 80%, rgba(139, 92, 246, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(236, 72, 153, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(16, 185, 129, 0.08) 0%, transparent 50%);
+      animation: cosmicPulse 8s ease-in-out infinite alternate;
+    }
+
+    @keyframes cosmicPulse {
+      0% { opacity: 0.3; transform: scale(1); }
+      100% { opacity: 0.7; transform: scale(1.1); }
+    }
+
+    /* ELEMENTOS FLUTUANTES */
+    .floating-shapes {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .shape {
+      position: absolute;
+      background: linear-gradient(45deg, var(--primary), var(--secondary));
+      border-radius: 50%;
+      filter: blur(3px);
+      opacity: 0.1;
+      animation: float linear infinite;
+    }
+
+    .shape:nth-child(1) { width: 200px; height: 200px; top: 10%; left: -10%; animation-duration: 20s; }
+    .shape:nth-child(2) { width: 150px; height: 150px; top: 60%; left: -15%; animation-duration: 25s; animation-delay: -5s; }
+    .shape:nth-child(3) { width: 100px; height: 100px; top: 30%; left: -5%; animation-duration: 18s; animation-delay: -10s; }
+    .shape:nth-child(4) { width: 80px; height: 80px; top: 80%; left: -8%; animation-duration: 22s; animation-delay: -15s; }
+
+    @keyframes float {
+      from { transform: translateX(-200px) rotate(0deg); }
+      to { transform: translateX(calc(100vw + 200px)) rotate(360deg); }
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 20px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .card {
+      background: rgba(139, 92, 246, 0.1);
+      backdrop-filter: blur(20px);
+      border-radius: 20px;
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      padding: 30px;
+      margin: 20px 0;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero {
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    /* EFEITOS DE GLITCH TEXTO */
+    @keyframes textGlitch {
+      0%, 100% { transform: translate(0); }
+      20% { transform: translate(-2px, 2px); }
+      40% { transform: translate(-2px, -2px); }
+      60% { transform: translate(2px, 2px); }
+      80% { transform: translate(2px, -2px); }
+    }
+
+    .glitch-text {
+      position: relative;
+      display: inline-block;
+    }
+
+    .glitch-text::before,
+    .glitch-text::after {
+      content: attr(data-text);
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+
+    .glitch-text::before {
+      animation: textGlitch 0.3s ease-in-out infinite alternate-reverse;
+      color: #ff0080;
+      clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
+    }
+
+    .glitch-text::after {
+      animation: textGlitch 0.3s ease-in-out infinite alternate;
+      color: #00ffff;
+      clip-path: polygon(0 55%, 100% 55%, 100% 100%, 0 100%);
+    }
+
+    .logo {
+      font-family: 'Orbitron', monospace;
+      font-size: clamp(2.5rem, 8vw, 5rem);
+      font-weight: 900;
+      background: linear-gradient(90deg, var(--primary), var(--secondary), var(--success));
+      background-size: 400% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: gradientShift 3s ease-in-out infinite;
+      text-shadow: 0 0 30px rgba(139, 92, 246, 0.5);
+      letter-spacing: 3px;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .subtitle {
+      font-size: 1.3rem;
+      color: rgba(199, 210, 254, 0.9);
+      margin-bottom: 40px;
+      line-height: 1.6;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 15px 30px;
+      margin: 5px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      border: none;
+      border-radius: 50px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(139, 92, 246, 0.4);
+    }
+
+    .btn.secondary { background: rgba(75, 85, 99, 0.8); }
+    .btn.success { background: linear-gradient(135deg, var(--success), #059669); }
+    .btn.danger { background: linear-gradient(135deg, var(--danger), #dc2626); }
+    .btn.warning { background: linear-gradient(135deg, var(--warning), #d97706); }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-label {
+      display: block;
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+    }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 15px 20px;
+      border: 2px solid rgba(139, 92, 246, 0.2);
+      border-radius: 15px;
+      background: rgba(15, 8, 30, 0.6);
+      color: white;
+      font-size: 1rem;
+      font-family: 'Poppins', sans-serif;
+      transition: all 0.3s ease;
+    }
+
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+    }
+
+    .form-textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .hidden { display: none !important; }
+    .text-center { text-align: center; }
+
+    .status-panel {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 15px 25px;
+      background: rgba(15, 8, 30, 0.9);
+      border-radius: 50px;
+      border: 1px solid var(--primary);
+      font-weight: 600;
+      z-index: 1000;
+      backdrop-filter: blur(20px);
+    }
+
+    .message {
+      position: fixed;
+      top: 80px;
+      right: 20px;
+      padding: 15px 25px;
+      border-radius: 15px;
+      font-weight: 600;
+      z-index: 1001;
+      opacity: 0;
+      transition: all 0.3s ease;
+      max-width: 400px;
+    }
+
+    .message.show { opacity: 1; }
+    .message.success { background: rgba(16, 185, 129, 0.2); border: 1px solid #10b981; color: #10b981; }
+    .message.error { background: rgba(239, 68, 68, 0.2); border: 1px solid #ef4444; color: #ef4444; }
+
+    .nav-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 30px;
+      margin-top: 30px;
+    }
+
+    .product-card {
+      background: rgba(15, 8, 30, 0.8);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(139, 92, 246, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(139, 92, 246, 0.2);
+    }
+
+    .product-image {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .product-content {
+      padding: 25px;
+    }
+
+    .product-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: white;
+    }
+
+    .product-description {
+      color: rgba(199, 210, 254, 0.8);
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .product-price {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--success);
+      margin-bottom: 20px;
+    }
+
+    /* CHATBOT STYLES */
+    .chatbot-container {
+      height: 500px;
+      display: flex;
+      flex-direction: column;
+      border-radius: 20px;
+      overflow: hidden;
+      background: rgba(15, 8, 30, 0.6);
+      border: 1px solid rgba(139, 92, 246, 0.3);
+    }
+
+    .chat-header {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      padding: 20px;
+      text-align: center;
+      border-bottom: 1px solid rgba(139, 92, 246, 0.3);
+    }
+
+    .chat-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+
+    .chat-subtitle {
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    .chat-messages {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      background: rgba(0, 0, 0, 0.2);
+    }
+
+    .message-bubble {
+      max-width: 80%;
+      padding: 12px 18px;
+      border-radius: 18px;
+      position: relative;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .user-message {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      align-self: flex-end;
+      border-bottom-right-radius: 5px;
+    }
+
+    .bot-message {
+      background: rgba(139, 92, 246, 0.15);
+      color: rgba(199, 210, 254, 0.9);
+      align-self: flex-start;
+      border-bottom-left-radius: 5px;
+      border: 1px solid rgba(139, 92, 246, 0.2);
+    }
+
+    .message-time {
+      font-size: 0.7rem;
+      opacity: 0.6;
+      margin-top: 5px;
+    }
+
+    .chat-input-container {
+      padding: 15px;
+      border-top: 1px solid rgba(139, 92, 246, 0.2);
+      background: rgba(15, 8, 30, 0.8);
+      display: flex;
+      gap: 10px;
+    }
+
+    .chat-input {
+      flex: 1;
+      padding: 12px 18px;
+      border: 2px solid rgba(139, 92, 246, 0.2);
+      border-radius: 25px;
+      background: rgba(15, 8, 30, 0.6);
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      outline: none;
+    }
+
+    .chat-input:focus {
+      border-color: var(--primary);
+    }
+
+    .send-button {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border: none;
+      border-radius: 50%;
+      width: 45px;
+      height: 45px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .send-button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px rgba(139, 92, 246, 0.5);
+    }
+
+    .send-button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* ADMIN STYLES */
+    .admin-section {
+      background: rgba(15, 8, 30, 0.4);
+      border-radius: 15px;
+      padding: 25px;
+      margin-bottom: 25px;
+      border: 1px solid rgba(139, 92, 246, 0.15);
+    }
+
+    .admin-section h3 {
+      color: var(--primary);
+      font-size: 1.4rem;
+      margin-bottom: 20px;
+      font-weight: 800;
+    }
+
+    .product-list-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px;
+      background: rgba(139, 92, 246, 0.05);
+      border-radius: 10px;
+      margin-bottom: 10px;
+      border: 1px solid rgba(139, 92, 246, 0.1);
+    }
+
+    .product-info {
+      flex: 1;
+    }
+
+    .product-info h4 {
+      color: var(--primary);
+      font-size: 1.1rem;
+      margin-bottom: 5px;
+    }
+
+    .product-info small {
+      color: rgba(199, 210, 254, 0.7);
+      font-size: 0.85rem;
+    }
+
+    /* SISTEMA MODAL */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-content {
+      background: linear-gradient(135deg, rgba(15, 8, 30, 0.95), rgba(139, 92, 246, 0.05));
+      border-radius: 25px;
+      padding: 30px;
+      max-width: 600px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      border: 2px solid rgba(139, 92, 246, 0.3);
+      backdrop-filter: blur(25px);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+      transform: scale(0.8);
+      transition: transform 0.3s ease;
+    }
+
+    .modal-overlay.active .modal-content {
+      transform: scale(1);
+    }
+
+    .modal-header {
+      text-align: center;
+      margin-bottom: 25px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+    }
+
+    .modal-title {
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 10px;
+    }
+
+    .product-modal-info {
+      background: rgba(139, 92, 246, 0.1);
+      padding: 20px;
+      border-radius: 15px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(139, 92, 246, 0.2);
+    }
+
+    .pix-container {
+      background: rgba(0, 0, 0, 0.4);
+      padding: 20px;
+      border-radius: 15px;
+      margin: 20px 0;
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      text-align: center;
+    }
+
+    .pix-key {
+      font-family: 'JetBrains Mono', monospace;
+      background: rgba(139, 92, 246, 0.2);
+      padding: 15px;
+      border-radius: 10px;
+      font-size: 1rem;
+      word-break: break-all;
+      color: var(--success);
+      margin: 15px 0;
+      border: 1px solid var(--success);
+    }
+
+    .copy-btn {
+      background: var(--success);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      margin-top: 10px;
+    }
+
+    .copy-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(16, 185, 129, 0.4);
+    }
+
+    .terms-checkbox {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 20px 0;
+      padding: 15px;
+      background: rgba(139, 92, 246, 0.05);
+      border-radius: 10px;
+      border: 1px solid rgba(139, 92, 246, 0.2);
+    }
+
+    .terms-checkbox input[type="checkbox"] {
+      margin-top: 2px;
+      transform: scale(1.2);
+      accent-color: var(--primary);
+    }
+
+    .terms-text {
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: rgba(199, 210, 254, 0.9);
+    }
+
+    .purchase-steps {
+      background: rgba(15, 8, 30, 0.6);
+      padding: 20px;
+      border-radius: 15px;
+      margin: 20px 0;
+      border-left: 4px solid var(--primary);
+    }
+
+    .purchase-steps h4 {
+      color: var(--primary);
+      margin-bottom: 15px;
+      font-size: 1.1rem;
+    }
+
+    .purchase-steps ol {
+      color: rgba(199, 210, 254, 0.8);
+      padding-left: 20px;
+      line-height: 1.6;
+    }
+
+    .purchase-steps li {
+      margin-bottom: 8px;
+    }
+
+    @media (max-width: 768px) {
+      .modal-content {
+        padding: 20px;
+        margin: 10px;
+      }
+      
+      .pix-key {
+        font-size: 0.85rem;
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- FUNDO CÓSMICO -->
+  <div class="cosmic-bg"></div>
+  
+  <!-- FORMAS FLUTUANTES -->
+  <div class="floating-shapes">
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+  </div>
+
+  <!-- STATUS PANEL -->
+  <div class="status-panel" id="statusPanel">🔒 Desconectado</div>
+
+  <!-- MESSAGE POPUP -->
+  <div class="message" id="messagePopup"></div>
+
+  <div class="container">
+    <!-- HEADER -->
+    <div class="card">
+      <div class="hero">
+        <h1 class="logo glitch-text" data-text="MEGA STORE 2025">MEGA STORE 2025</h1>
+        <p class="subtitle">
+          🚀 A Experiência Mais Avançada de E-commerce Cyberpunk do Brasil<br>
+          Sistema Completo • IA Integrada • Painel Admin • Produtos Digitais
+        </p>
+      </div>
+    </div>
+
+    <!-- AUTH SECTION -->
+    <div class="card" id="authSection">
+      <div class="text-center">
+        <h2 style="color: var(--primary); margin-bottom: 30px;">🔐 Portal de Acesso Quantum</h2>
+        
+        <div class="nav-tabs">
+          <button class="btn" id="loginTab">🔑 Entrar</button>
+          <button class="btn secondary" id="registerTab">👥 Registrar</button>
+        </div>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <div id="loginForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">👤 Usuário</label>
+            <input class="form-input" id="loginUsername" placeholder="Digite seu usuário" type="text">
+          </div>
+          <div class="form-group">
+            <label class="form-label">🔒 Senha</label>
+            <input class="form-input" id="loginPassword" placeholder="Sua senha" type="password">
+          </div>
+        </div>
+        <div class="text-center">
+          <button class="btn" id="loginBtn">🚀 CONECTAR AO SISTEMA</button>
+        </div>
+      </div>
+
+      <!-- REGISTER FORM -->
+      <div id="registerForm" class="hidden">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">👤 Nome de Usuário</label>
+            <input class="form-input" id="regUsername" placeholder="Escolha um usuário único" type="text">
+          </div>
+          <div class="form-group">
+            <label class="form-label">📧 E-mail</label>
+            <input class="form-input" id="regEmail" placeholder="seu@email.com" type="email">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">🏷️ Nome Completo</label>
+            <input class="form-input" id="regFullname" placeholder="Seu nome completo" type="text">
+          </div>
+          <div class="form-group">
+            <label class="form-label">🔐 Senha</label>
+            <input class="form-input" id="regPassword" placeholder="Senha segura (mín. 6 chars)" type="password">
+          </div>
+        </div>
+        <div class="text-center">
+          <button class="btn success" id="registerBtn">✨ CRIAR CONTA PREMIUM</button>
+          <button class="btn secondary" onclick="clearRegisterForm()">🔄 Limpar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN INTERFACE -->
+    <div id="mainInterface" class="hidden">
+      <!-- NAVIGATION -->
+      <div class="card">
+        <div class="text-center">
+          <div class="nav-tabs">
+            <button class="btn" onclick="showProducts()">🛍️ LOJA QUANTUM</button>
+            <button class="btn" onclick="showChatbot()">🤖 IA ASSISTANT</button>
+            <button class="btn" onclick="showProfile()">👤 PERFIL</button>
+            <button class="btn hidden" id="adminBtn" onclick="showAdmin()">⚙️ ADMIN</button>
+            <button class="btn danger" onclick="logout()">🚪 DESCONECTAR</button>
+          </div>
+        </div>
+        <div class="text-center" style="margin-top: 15px; color: var(--primary);">
+          Conectado como: <strong id="currentUser">—</strong>
+        </div>
+      </div>
+
+      <!-- PRODUCTS SECTION -->
+      <div class="card" id="productsSection">
+        <div class="text-center">
+          <h2 style="color: var(--primary); margin-bottom: 15px;">🛍️ LOJA QUANTUM CYBERPUNK</h2>
+          <p style="color: rgba(199, 210, 254, 0.8); margin-bottom: 30px;">
+            Os produtos mais avançados do universo digital
+          </p>
+        </div>
+
+        <div class="product-grid" id="productsGrid">
+          <!-- Products will be loaded here -->
+        </div>
+      </div>
+
+      <!-- CHATBOT SECTION -->
+      <div class="card hidden" id="chatbotSection">
+        <div class="text-center" style="margin-bottom: 30px;">
+          <h2 style="color: var(--primary); margin-bottom: 15px;">🤖 ASSISTENTE IA QUANTUM</h2>
+          <p style="color: rgba(199, 210, 254, 0.8);">
+            Converse com nossa inteligência artificial avançada
+          </p>
+        </div>
+
+        <div class="chatbot-container">
+          <div class="chat-header">
+            <div class="chat-title">🤖 CyberBot IA</div>
+            <div class="chat-subtitle">Assistente Virtual Inteligente</div>
+          </div>
+          
+          <div class="chat-messages" id="chatMessages">
+            <div class="message-bubble bot-message">
+              <div>Olá! Sou seu assistente virtual da MEGA STORE 2025. Como posso ajudá-lo hoje? Posso responder sobre produtos, funcionalidades ou qualquer dúvida!</div>
+              <div class="message-time">Agora</div>
+            </div>
+          </div>
+          
+          <div class="chat-input-container">
+            <input type="text" class="chat-input" id="chatInput" placeholder="Digite sua mensagem..." />
+            <button class="send-button" id="sendMessage">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M22 2L11 13" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROFILE SECTION -->
+      <div class="card hidden" id="profileSection">
+        <div class="text-center">
+          <h2 style="color: var(--primary); margin-bottom: 20px;">👤 PERFIL NEURAL</h2>
+        </div>
+        <div id="profileContent">
+          <!-- Profile content will be loaded here -->
+        </div>
+      </div>
+
+      <!-- ADMIN SECTION -->
+      <div class="card hidden" id="adminSection">
+        <div class="text-center" style="margin-bottom: 30px;">
+          <h2 style="color: var(--primary); margin-bottom: 15px;">⚙️ CENTRO DE COMANDO ADMIN</h2>
+          <p style="color: rgba(199, 210, 254, 0.8);">
+            Painel de controle para gerenciar produtos e sistema
+          </p>
+        </div>
+
+        <!-- PRODUCT MANAGEMENT -->
+        <div class="admin-section">
+          <h3>📦 Gerenciamento de Produtos</h3>
+          <div class="nav-tabs">
+            <button class="btn" onclick="showAddProductForm()">➕ ADICIONAR</button>
+            <button class="btn secondary" onclick="showProductsList()">📋 LISTAR</button>
+            <button class="btn danger" onclick="clearAllProducts()">🗑️ LIMPAR TUDO</button>
+          </div>
+
+          <!-- ADD PRODUCT FORM -->
+          <div id="addProductForm" class="hidden" style="margin-top: 20px;">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">🏷️ Nome do Produto</label>
+                <input class="form-input" id="productName" placeholder="Ex: Bot IA Premium 2025">
+              </div>
+              <div class="form-group">
+                <label class="form-label">💰 Preço (R$)</label>
+                <input class="form-input" id="productPrice" type="number" step="0.01" placeholder="99.90">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">📝 Descrição</label>
+              <textarea class="form-textarea" id="productDesc" placeholder="Descrição detalhada do produto..."></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label">🖼️ URL da Imagem</label>
+              <input class="form-input" id="productImage" placeholder="https://exemplo.com/imagem.jpg">
+            </div>
+            <div class="text-center">
+              <button class="btn success" onclick="addProduct()">✨ ADICIONAR PRODUTO</button>
+              <button class="btn secondary" onclick="clearProductForm()">🔄 LIMPAR</button>
+            </div>
+          </div>
+
+          <!-- PRODUCTS LIST -->
+          <div id="productsList" class="hidden" style="margin-top: 20px;">
+            <div id="productsListContent">
+              <!-- Products list will be loaded here -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE COMPRA -->
+  <div class="modal-overlay" id="purchaseModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">🛒 Finalizar Compra</h3>
+        <button onclick="closePurchaseModal()" style="position: absolute; top: 15px; right: 20px; background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer;">×</button>
+      </div>
+
+      <div class="product-modal-info" id="productModalInfo">
+        <!-- Informações do produto serão inseridas aqui -->
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">👤 Nome</label>
+          <input class="form-input" id="buyerName" placeholder="Seu nome" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">👤 Sobrenome</label>
+          <input class="form-input" id="buyerLastname" placeholder="Seu sobrenome" required>
+        </div>
+      </div>
+
+      <div class="pix-container">
+        <h4 style="color: var(--success); margin-bottom: 15px;">💳 Chave PIX para Pagamento</h4>
+        <div class="pix-key" id="pixKey">ad13bb63-a727-4880-817b-66389059e573</div>
+        <button class="copy-btn" onclick="copyPixKey()">📋 Copiar Chave PIX</button>
+      </div>
+
+      <div class="purchase-steps">
+        <h4>📋 Como realizar a compra:</h4>
+        <ol>
+          <li>Copie a chave PIX acima</li>
+          <li>Abra seu banco e faça o PIX com o valor exato</li>
+          <li>Preencha seu nome e sobrenome</li>
+          <li>Aceite os termos de compra</li>
+          <li>Clique em "CONFIRMAR COMPRA"</li>
+          <li>Aguarde a confirmação por Discord/Email</li>
+        </ol>
+      </div>
+
+      <div class="terms-checkbox">
+        <input type="checkbox" id="termsAccepted">
+        <label for="termsAccepted" class="terms-text">
+          <strong>Aceito os termos de compra e consentimento:</strong><br>
+          • Confirmo que realizei o pagamento via PIX<br>
+          • Entendo que o produto será entregue em até 24h<br>
+          • Concordo com os termos de uso e política de reembolso<br>
+          • Autorizo o processamento dos meus dados para entrega do produto
+        </label>
+      </div>
+
+      <div style="display: flex; gap: 15px; justify-content: center; margin-top: 25px;">
+        <button class="btn success" onclick="confirmPurchase()" id="confirmPurchaseBtn">✅ CONFIRMAR COMPRA</button>
+        <button class="btn secondary" onclick="closePurchaseModal()">❌ CANCELAR</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE SUCESSO -->
+  <div class="modal-overlay" id="successModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">🎉 Compra Confirmada!</h3>
+      </div>
+      <div style="text-align: center; padding: 20px;">
+        <div style="font-size: 4rem; margin-bottom: 20px; color: var(--success);">✅</div>
+        <h4 style="color: var(--success); margin-bottom: 15px; font-size: 1.3rem;">Pagamento Registrado!</h4>
+        <p style="color: rgba(199, 210, 254, 0.9); line-height: 1.6; margin-bottom: 20px;">
+          Sua compra foi registrada com sucesso!<br>
+          Em breve você receberá as instruções de acesso.<br><br>
+          <strong>Obrigado por confiar na MEGA STORE 2025!</strong>
+        </p>
+        <button class="btn" onclick="closeSuccessModal()">🚀 CONTINUAR</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // STORAGE SYSTEM
+    const storage = {
+      get: (key) => {
+        try {
+          return JSON.parse(localStorage.getItem(key)) || null;
+        } catch {
+          return null;
+        }
+      },
+      set: (key, value) => {
+        localStorage.setItem(key, JSON.stringify(value));
+      }
+    };
+
+    // GLOBAL STATE
+    let currentUser = null;
+    let currentProduct = null;
+    const WEBHOOK_URL = 'https://discordapp.com/api/webhooks/1421722023159271517/mVWMm0RN6m79iBIIZyEUAfuiKZk4oCA2DYXTDK6J9OM-7Q0QgQEKBkIQ3AulE8DkSzX3';
+    const PIX_KEY = 'ad13bb63-a727-4880-817b-66389059e573';
+
+    // UTILITY FUNCTIONS
+    function $(id) { return document.getElementById(id); }
+    function show(element) { element.classList.remove('hidden'); }
+    function hide(element) { element.classList.add('hidden'); }
+
+    // MESSAGE SYSTEM
+    function showMessage(text, type = 'success') {
+      const popup = $('messagePopup');
+      popup.textContent = text;
+      popup.className = `message ${type} show`;
+      
+      setTimeout(() => {
+        popup.classList.remove('show');
+      }, 4000);
+    }
+
+    // EMAIL VALIDATION
+    function isValidEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    // INITIALIZE SYSTEM
+    function initSystem() {
+      let users = storage.get('megastore_users') || [];
+      
+      // Create admin user if not exists
+      if (!users.find(u => u.username === 'admin')) {
+        users.push({
+          username: 'admin',
+          password: 'admin123',
+          email: 'admin@megastore.com',
+          fullname: 'Administrador Quantum',
+          role: 'admin',
+          createdAt: new Date().toISOString()
+        });
+        storage.set('megastore_users', users);
+      }
+
+      // Initialize empty products array
+      let products = storage.get('megastore_products') || [];
+      if (products.length === 0) {
+        storage.set('megastore_products', []);
+      }
+
+      console.log('Sistema MEGA STORE 2025 inicializado!');
+      console.log('Admin padrão: admin / admin123');
+    }
+
+    // AUTH FUNCTIONS
+    function showLoginForm() {
+      show($('loginForm'));
+      hide($('registerForm'));
+      $('loginTab').className = 'btn';
+      $('registerTab').className = 'btn secondary';
+    }
+
+    function showRegisterForm() {
+      hide($('loginForm'));
+      show($('registerForm'));
+      $('loginTab').className = 'btn secondary';
+      $('registerTab').className = 'btn';
+    }
+
+    function login() {
+      const username = $('loginUsername').value.trim();
+      const password = $('loginPassword').value;
+
+      if (!username || !password) {
+        showMessage('Preencha todos os campos!', 'error');
+        return;
+      }
+
+      const users = storage.get('megastore_users') || [];
+      const user = users.find(u => u.username === username && u.password === password);
+
+      if (!user) {
+        showMessage('Usuário ou senha inválidos!', 'error');
+        return;
+      }
+
+      currentUser = user;
+      showMessage('Login realizado com sucesso!', 'success');
+      showMainInterface();
+    }
+
+    function register() {
+      const username = $('regUsername').value.trim();
+      const email = $('regEmail').value.trim();
+      const fullname = $('regFullname').value.trim();
+      const password = $('regPassword').value;
+
+      if (!username || !email || !password) {
+        showMessage('Preencha os campos obrigatórios!', 'error');
+        return;
+      }
+
+      if (username.length < 3) {
+        showMessage('Usuário deve ter pelo menos 3 caracteres!', 'error');
+        return;
+      }
+
+      if (!isValidEmail(email)) {
+        showMessage('Email inválido!', 'error');
+        return;
+      }
+
+      if (password.length < 6) {
+        showMessage('Senha deve ter pelo menos 6 caracteres!', 'error');
+        return;
+      }
+
+      const users = storage.get('megastore_users') || [];
+
+      if (users.find(u => u.username === username)) {
+        showMessage('Usuário já existe!', 'error');
+        return;
+      }
+
+      if (users.find(u => u.email === email)) {
+        showMessage('Email já cadastrado!', 'error');
+        return;
+      }
+
+      const newUser = {
+        username,
+        email,
+        fullname: fullname || username,
+        password,
+        role: 'user',
+        createdAt: new Date().toISOString()
+      };
+
+      users.push(newUser);
+      storage.set('megastore_users', users);
+
+      showMessage('Conta criada com sucesso! Faça login agora.', 'success');
+      clearRegisterForm();
+      showLoginForm();
+    }
+
+    function logout() {
+      currentUser = null;
+      hide($('mainInterface'));
+      show($('authSection'));
+      $('statusPanel').textContent = '🔒 Desconectado';
+      showMessage('Desconectado com sucesso!', 'success');
+      
+      // Clear forms
+      $('loginUsername').value = '';
+      $('loginPassword').value = '';
+    }
+
+    function clearRegisterForm() {
+      $('regUsername').value = '';
+      $('regEmail').value = '';
+      $('regFullname').value = '';
+      $('regPassword').value = '';
+    }
+
+    // INTERFACE FUNCTIONS
+    function showMainInterface() {
+      hide($('authSection'));
+      show($('mainInterface'));
+      $('statusPanel').textContent = `🔓 ${currentUser.username}`;
+      $('currentUser').textContent = currentUser.username;
+      
+      if (currentUser.role === 'admin') {
+        show($('adminBtn'));
+      }
+      
+      showProducts();
+    }
+
+    function showProducts() {
+      hideAllSections();
+      show($('productsSection'));
+      loadProducts();
+    }
+
+    function showChatbot() {
+      hideAllSections();
+      show($('chatbotSection'));
+    }
+
+    function showProfile() {
+      hideAllSections();
+      show($('profileSection'));
+      loadProfile();
+    }
+
+    function showAdmin() {
+      if (currentUser.role !== 'admin') {
+        showMessage('Acesso negado! Apenas administradores.', 'error');
+        return;
+      }
+      hideAllSections();
+      show($('adminSection'));
+    }
+
+    function hideAllSections() {
+      hide($('productsSection'));
+      hide($('chatbotSection'));
+      hide($('profileSection'));
+      hide($('adminSection'));
+    }
+
+    function loadProducts() {
+      const products = storage.get('megastore_products') || [];
+      const grid = $('productsGrid');
+      
+      if (products.length === 0) {
+        grid.innerHTML = `
+          <div style="grid-column: 1/-1; text-align: center; padding: 60px; color: rgba(199, 210, 254, 0.6);">
+            <div style="font-size: 4rem; margin-bottom: 20px;">🛍️</div>
+            <h3 style="font-size: 1.5rem; margin-bottom: 15px;">Nenhum produto disponível</h3>
+            <p>Os administradores ainda não adicionaram produtos à loja.</p>
+            ${currentUser.role === 'admin' ? '<p style="color: var(--primary); margin-top: 10px;">Use o painel admin para adicionar produtos!</p>' : ''}
+          </div>
+        `;
+        return;
+      }
+      
+      grid.innerHTML = products.map(product => `
+        <div class="product-card">
+          <img src="${product.image || 'https://via.placeholder.com/400x220/8b5cf6/ffffff?text=PRODUTO'}" 
+               alt="${product.name}" class="product-image" 
+               onerror="this.src='https://via.placeholder.com/400x220/8b5cf6/ffffff?text=PRODUTO'">
+          <div class="product-content">
+            <h3 class="product-title">${product.name}</h3>
+            <p class="product-description">${product.description}</p>
+            <div class="product-price">R$ ${product.price.toFixed(2)}</div>
+            <button class="btn success" onclick="buyProduct(${product.id})">
+              🛒 COMPRAR AGORA
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function loadProfile() {
+      $('profileContent').innerHTML = `
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">👤 Usuário</label>
+            <input class="form-input" value="${currentUser.username}" readonly>
+          </div>
+          <div class="form-group">
+            <label class="form-label">📧 Email</label>
+            <input class="form-input" value="${currentUser.email}" readonly>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">🏷️ Nome</label>
+            <input class="form-input" value="${currentUser.fullname}" readonly>
+          </div>
+          <div class="form-group">
+            <label class="form-label">🎖️ Nível</label>
+            <input class="form-input" value="${currentUser.role === 'admin' ? 'Administrador' : 'Usuário Premium'}" readonly>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">📅 Membro desde</label>
+          <input class="form-input" value="${new Date(currentUser.createdAt).toLocaleDateString('pt-BR')}" readonly>
+        </div>
+        <div style="text-align: center; margin-top: 30px; padding: 25px; background: rgba(139, 92, 246, 0.1); border-radius: 15px; border: 1px solid rgba(139, 92, 246, 0.2);">
+          <h4 style="color: var(--primary); margin-bottom: 10px;">🚀 Status Premium Ativo</h4>
+          <p style="color: rgba(199, 210, 254, 0.8);">Você tem acesso completo a todos os recursos da plataforma!</p>
+        </div>
+      `;
+    }
+
+    function buyProduct(productId) {
+      if (!currentUser) {
+        showMessage('Você precisa estar logado para fazer compras!', 'error');
+        return;
+      }
+
+      const products = storage.get('megastore_products') || [];
+      const product = products.find(p => p.id === productId);
+      
+      if (!product) {
+        showMessage('Produto não encontrado!', 'error');
+        return;
+      }
+
+      currentProduct = product;
+      openPurchaseModal();
+    }
+
+    function openPurchaseModal() {
+      // Preencher informações do produto
+      $('productModalInfo').innerHTML = `
+        <div style="display: flex; align-items: center; gap: 15px;">
+          <img src="${currentProduct.image || 'https://via.placeholder.com/80x80/8b5cf6/ffffff?text=PRODUTO'}" 
+               style="width: 80px; height: 80px; border-radius: 10px; object-fit: cover;">
+          <div>
+            <h4 style="color: var(--primary); font-size: 1.2rem; margin-bottom: 5px;">${currentProduct.name}</h4>
+            <p style="color: rgba(199, 210, 254, 0.8); font-size: 0.9rem; margin-bottom: 10px;">${currentProduct.description.substring(0, 100)}...</p>
+            <div style="font-size: 1.5rem; font-weight: 700; color: var(--success);">R$ ${currentProduct.price.toFixed(2)}</div>
+          </div>
+        </div>
+      `;
+
+      // Limpar campos
+      $('buyerName').value = '';
+      $('buyerLastname').value = '';
+      $('termsAccepted').checked = false;
+
+      // Mostrar modal
+      $('purchaseModal').classList.add('active');
+    }
+
+    function closePurchaseModal() {
+      $('purchaseModal').classList.remove('active');
+      currentProduct = null;
+    }
+
+    function copyPixKey() {
+      navigator.clipboard.writeText(PIX_KEY).then(() => {
+        showMessage('Chave PIX copiada com sucesso!', 'success');
+      }).catch(() => {
+        // Fallback para browsers mais antigos
+        const textArea = document.createElement('textarea');
+        textArea.value = PIX_KEY;
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textArea);
+        showMessage('Chave PIX copiada!', 'success');
+      });
+    }
+
+    async function confirmPurchase() {
+      const name = $('buyerName').value.trim();
+      const lastname = $('buyerLastname').value.trim();
+      const termsAccepted = $('termsAccepted').checked;
+
+      // Validações
+      if (!name || !lastname) {
+        showMessage('Por favor, preencha seu nome completo!', 'error');
+        return;
+      }
+
+      if (name.length < 2 || lastname.length < 2) {
+        showMessage('Nome e sobrenome devem ter pelo menos 2 caracteres!', 'error');
+        return;
+      }
+
+      if (!termsAccepted) {
+        showMessage('Você deve aceitar os termos de compra para continuar!', 'error');
+        return;
+      }
+
+      // Desabilitar botão durante o envio
+      const confirmBtn = $('confirmPurchaseBtn');
+      const originalText = confirmBtn.innerHTML;
+      confirmBtn.innerHTML = '⏳ ENVIANDO...';
+      confirmBtn.disabled = true;
+
+      try {
+        // Enviar webhook para Discord
+        await sendDiscordWebhook(name, lastname);
+        
+        // Fechar modal de compra e mostrar sucesso
+        closePurchaseModal();
+        $('successModal').classList.add('active');
+        
+        showMessage('Compra registrada com sucesso!', 'success');
+        
+      } catch (error) {
+        console.error('Erro ao enviar webhook:', error);
+        showMessage('Erro ao processar compra. Tente novamente.', 'error');
+      } finally {
+        // Reabilitar botão
+        confirmBtn.innerHTML = originalText;
+        confirmBtn.disabled = false;
+      }
+    }
+
+    async function sendDiscordWebhook(buyerName, buyerLastname) {
+      const purchaseData = {
+        embeds: [{
+          title: '🛒 NOVA COMPRA - MEGA STORE 2025',
+          description: `**Nova compra realizada na loja!**`,
+          color: 0x8b5cf6, // Cor roxa
+          fields: [
+            {
+              name: '👤 Cliente',
+              value: `${buyerName} ${buyerLastname}`,
+              inline: true
+            },
+            {
+              name: '🛍️ Produto',
+              value: currentProduct.name,
+              inline: true
+            },
+            {
+              name: '💰 Valor',
+              value: `R$ ${currentProduct.price.toFixed(2)}`,
+              inline: true
+            },
+            {
+              name: '👤 Usuário Logado',
+              value: currentUser.username,
+              inline: true
+            },
+            {
+              name: '📧 Email',
+              value: currentUser.email,
+              inline: true
+            },
+            {
+              name: '🔑 Chave PIX',
+              value: PIX_KEY,
+              inline: true
+            },
+            {
+              name: '📝 Descrição',
+              value: currentProduct.description.substring(0, 200) + '...',
+              inline: false
+            }
+          ],
+          footer: {
+            text: 'MEGA STORE 2025 - Sistema Automatizado',
+            icon_url: 'https://cdn.discordapp.com/emojis/1234567890123456789.png'
+          },
+          timestamp: new Date().toISOString(),
+          thumbnail: {
+            url: currentProduct.image || 'https://via.placeholder.com/100x100/8b5cf6/ffffff?text=PRODUTO'
+          }
+        }]
+      };
+
+      const response = await fetch(WEBHOOK_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(purchaseData)
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+    }
+
+    function closeSuccessModal() {
+      $('successModal').classList.remove('active');
+    }
+
+    // ADMIN FUNCTIONS
+    function showAddProductForm() {
+      hide($('productsList'));
+      show($('addProductForm'));
+    }
+
+    function showProductsList() {
+      hide($('addProductForm'));
+      show($('productsList'));
+      loadProductsList();
+    }
+
+    function addProduct() {
+      const name = $('productName').value.trim();
+      const price = parseFloat($('productPrice').value);
+      const description = $('productDesc').value.trim();
+      const image = $('productImage').value.trim();
+
+      if (!name || !price || !description) {
+        showMessage('Preencha todos os campos obrigatórios!', 'error');
+        return;
+      }
+
+      if (price <= 0) {
+        showMessage('Preço deve ser maior que zero!', 'error');
+        return;
+      }
+
+      const products = storage.get('megastore_products') || [];
+      const newProduct = {
+        id: Date.now(),
+        name,
+        price,
+        description,
+        image: image || 'https://via.placeholder.com/400x220/8b5cf6/ffffff?text=PRODUTO',
+        createdAt: new Date().toISOString()
+      };
+
+      products.push(newProduct);
+      storage.set('megastore_products', products);
+
+      showMessage(`Produto "${name}" adicionado com sucesso!`, 'success');
+      clearProductForm();
+      loadProducts();
+      loadProductsList();
+    }
+
+    function clearProductForm() {
+      $('productName').value = '';
+      $('productPrice').value = '';
+      $('productDesc').value = '';
+      $('productImage').value = '';
+    }
+
+    function loadProductsList() {
+      const products = storage.get('megastore_products') || [];
+      const container = $('productsListContent');
+      
+      if (products.length === 0) {
+        container.innerHTML = `
+          <div style="text-align: center; padding: 40px; color: rgba(199, 210, 254, 0.6);">
+            <h4>Nenhum produto cadastrado</h4>
+            <p>Use o formulário acima para adicionar produtos.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = products.map(product => `
+        <div class="product-list-item">
+          <div class="product-info">
+            <h4>${product.name}</h4>
+            <small>R$ ${product.price.toFixed(2)} • Criado em ${new Date(product.createdAt).toLocaleDateString('pt-BR')}</small>
+          </div>
+          <button class="btn danger" onclick="removeProduct(${product.id})" style="padding: 8px 15px; font-size: 0.8rem;">
+            🗑️ Remover
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function removeProduct(productId) {
+      if (!confirm('Tem certeza que deseja remover este produto?')) return;
+
+      const products = storage.get('megastore_products') || [];
+      const updatedProducts = products.filter(p => p.id !== productId);
+      storage.set('megastore_products', updatedProducts);
+
+      showMessage('Produto removido com sucesso!', 'success');
+      loadProducts();
+      loadProductsList();
+    }
+
+    function clearAllProducts() {
+      if (!confirm('ATENÇÃO: Isso removerá TODOS os produtos! Continuar?')) return;
+      if (!confirm('Última confirmação: Remover todos os produtos da loja?')) return;
+
+      storage.set('megastore_products', []);
+      showMessage('Todos os produtos foram removidos!', 'success');
+      loadProducts();
+      loadProductsList();
+    }
+
+    // CHATBOT IA FUNCTIONS
+    async function sendMessageToBot(message) {
+      // Simular resposta da IA (você pode integrar com API real depois)
+      const responses = [
+        "Entendo sua pergunta. Posso ajudar com informações sobre nossos produtos digitais premium!",
+        "Interessante! Nossos produtos incluem bots IA, sites personalizados e soluções Discord avançadas.",
+        "Com certeza! Todos os nossos produtos vêm com garantia e suporte técnico 24/7.",
+        "Excelente pergunta! Posso explicar mais detalhes sobre qualquer produto específico.",
+        "Claro! Nossa loja oferece as melhores soluções digitais do mercado cyberpunk.",
+        "Perfeito! Que tipo de produto você está procurando? Temos opções para todos os perfis!",
+        "Ótima escolha! Posso fornecer mais informações técnicas sobre nossos produtos.",
+        "Interessante! Nosso sistema aceita várias formas de pagamento, incluindo PIX instantâneo."
+      ];
+
+      // Resposta baseada em palavras-chave
+      const lowerMessage = message.toLowerCase();
+      
+      if (lowerMessage.includes('preço') || lowerMessage.includes('valor') || lowerMessage.includes('custo')) {
+        return "Os preços variam conforme o produto. Nossos bots IA começam em R$ 149,90, sites premium a partir de R$ 599,90. Todos com excelente custo-benefício!";
+      }
+      
+      if (lowerMessage.includes('bot') || lowerMessage.includes('discord')) {
+        return "Nossos bots Discord são incríveis! Com IA avançada, moderação automática, comandos personalizados e integração completa. Ideais para servidores profissionais!";
+      }
+      
+      if (lowerMessage.includes('site') || lowerMessage.includes('loja')) {
+        return "Criamos sites e lojas virtuais completas! Design cyberpunk, sistema de pagamentos, painel admin e otimização SEO. Perfeito para seu negócio digital!";
+      }
+      
+      if (lowerMessage.includes('pagamento') || lowerMessage.includes('pix')) {
+        return "Aceitamos PIX para pagamento instantâneo! Após a confirmação, você recebe o produto em até 24h com todas as instruções de uso.";
+      }
+      
+      // Resposta aleatória para outras mensagens
+      return responses[Math.floor(Math.random() * responses.length)];
+    }
+
+    function addMessageToChat(message, isUser = false) {
+      const messagesContainer = $('chatMessages');
+      const messageElement = document.createElement('div');
+      messageElement.className = `message-bubble ${isUser ? 'user-message' : 'bot-message'}`;
+      
+      const time = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+      
+      messageElement.innerHTML = `
+        <div>${message}</div>
+        <div class="message-time">${time}</div>
+      `;
+      
+      messagesContainer.appendChild(messageElement);
+      messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    }
+
+    async function sendMessage() {
+      const input = $('chatInput');
+      const message = input.value.trim();
+      
+      if (!message) return;
+      
+      // Add user message
+      addMessageToChat(message, true);
+      input.value = '';
+      
+      // Show typing indicator
+      const typingElement = document.createElement('div');
+      typingElement.className = 'message-bubble bot-message';
+      typingElement.innerHTML = '<div>Digitando...</div>';
+      typingElement.id = 'typing';
+      $('chatMessages').appendChild(typingElement);
+      $('chatMessages').scrollTop = $('chatMessages').scrollHeight;
+      
+      // Simulate processing delay
+      setTimeout(async () => {
+        // Remove typing indicator
+        const typing = $('typing');
+        if (typing) typing.remove();
+        
+        // Get bot response
+        const response = await sendMessageToBot(message);
+        addMessageToChat(response, false);
+      }, 1000 + Math.random() * 2000);
+    }
+
+    // EVENT LISTENERS
+    document.addEventListener('DOMContentLoaded', function() {
+      initSystem();
+
+      // Auth tabs
+      $('loginTab').onclick = showLoginForm;
+      $('registerTab').onclick = showRegisterForm;
+
+      // Auth buttons
+      $('loginBtn').onclick = login;
+      $('registerBtn').onclick = register;
+
+      // Chat functionality
+      $('sendMessage').onclick = sendMessage;
+      $('chatInput').onkeypress = (e) => {
+        if (e.key === 'Enter') sendMessage();
+      };
+
+      // Enter key support for auth forms
+      $('loginPassword').onkeypress = (e) => { if (e.key === 'Enter') login(); };
+      $('regPassword').onkeypress = (e) => { if (e.key === 'Enter') register(); };
+
+      // Start with login form
+      showLoginForm();
+    });
+  </script>
+</body>
+</html>
